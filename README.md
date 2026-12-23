@@ -12,11 +12,13 @@
 
 但这个系统卡包**没有桌面图标**——你只能从钱包 App 里绕进去，或者用小米自己的「快捷方式设置」添加（那个入口藏得很深，而且打开的是分类页不是首页）。
 
-于是就有了这个项目：装一个极小的 App，它会**在桌面生成一个和官方一模一样的「卡包」图标**，点一下就直接打开系统卡包首页。整个过程无广告、无后台、零权限。
+于是就有了这个项目：装一个极小的 App，它会**在桌面生成一个「卡包」快捷方式**，点一下就直接打开系统卡包首页。整个过程无广告、无后台、零权限。
+
+图标直接取自手机上的「钱包」App（`com.mipay.wallet`），原样导出、非手工绘制，外观和钱包一致，但点开的是无广告的系统卡包。
 
 ## 效果
 
-安装 APK 后，系统会自动在桌面放置一个「卡包」图标（图标直接来自官方卡包 App，非手工绘制）。点击图标：
+安装 APK 后，系统会自动在桌面放置一个「卡包」图标（图标来自官方钱包 App，非手工绘制）。点击图标：
 
 - 直接打开卡包首页 `CardHolderAndroidVEntranceActivity`
 - 透明 Activity 瞬间拉起卡包后立刻退出，看起来就像点开了一个原生图标
@@ -36,7 +38,7 @@
 
    注意必须带 `setPackage("com.miui.tsmclient")`，否则会进入「选择交通卡」页面而不是卡包首页。
 
-4. 图标是调用 `PackageManager.getApplicationIcon("com.miui.tsmclient")` 从官方卡包 App **原样导出**的 PNG，因此和系统里的官方图标完全一致。
+4. 图标是调用 `PackageManager.getApplicationIcon("com.mipay.wallet")` 从手机「钱包」App **原样导出**的 PNG，因此和钱包的图标完全一致（v1.0.0 曾使用系统卡包 `com.miui.tsmclient` 的图标，v1.1.0 起改为钱包图标）。
 
 ### 为什么不用 requestPinShortcut
 
@@ -75,7 +77,7 @@ export JAVA_HOME=/path/to/jdk              # JDK 17+
 │   │   └── com/example/cardjump/CardLauncherActivity.java
 │   └── res/
 │       ├── values/          # 应用名、透明主题
-│       └── mipmap-*/        # 从官方卡包导出的图标（各分辨率）
+│       └── mipmap-*/        # 从「钱包」App 导出的图标（各分辨率）
 ├── docs/card-home.png       # 卡包首页效果图
 ├── build.sh                 # 零依赖构建脚本
 └── mi-card-shortcut.apk     # 可直接安装的 APK
